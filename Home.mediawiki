@@ -1,6 +1,7 @@
 Welcome to the tickets wiki!
 
 Download releases at: [https://github.com/openises/tickets/releases]
+Original downloads over at SourceForge at: [https://sourceforge.net/projects/openises/files/]
 
 Join the mailing list at: [https://groups.google.com/g/open-source-cad/]
 
