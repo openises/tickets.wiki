@@ -16,9 +16,18 @@
 
 >     yum install epel-release
 
+* Install Remi So that you can install a newer php version
+>     yum install http://rpms.remirepo.net/enterprise/remi-release-7.rpm
+>     #If CentOS8 - yum install http://rpms.remirepo.net/enterprise/remi-release-8.rpm
+
+* Enable the desired version of PHP to install
+>     yum -y install yum-utils
+>     yum-config-manager --enable remi-php81
+>     #Or older yum-config-manager --enable remi-php74
+
 * Install needed dependencies
 
->     yum --skip-broken install php-gd php-xcache php-curl php-pear mariadb php-mysqlnd php-mbstring lynx wget unzip php-json lynx wget mariadb-server git httpd nano
+>     yum --skip-broken install php php-gd php-xcache php-curl php-pear mariadb php-mysqlnd php-mbstring lynx wget unzip php-json lynx wget mariadb-server git httpd nano
 
 * Start the database
 
@@ -103,5 +112,45 @@
 
      ** Set XYZ
 >     nano -w /etc/php.ini
+
+* SELinux is a great tool for protecting CentOS/RedHat/ and similar servers. It requires some additional permissions be set. Run the following commands
+>     chcon -R -t httpd_sys_rw_content_t /var/www/html/tickets/
+>     setsebool -P httpd_can_sendmail 1
+>     setsebool -P httpd_can_network_connect 1
+>     setsebool -P httpd_can_network_connect_db 1
+
+
+* Start the web server
+>     systemctl start httpd
+
+* Optional: Install the phpMyAdmin Web GUI for managing the MySQL/MariaDB database server
+>     yum -y install phpMyAdmin
+>     systemctl restart httpd
+
+* From the command line, connect to the SQL server and create a new database, user account and password
+>     mysql -uroot -p
+>     
+>     
+>     CREATE USER '<YourTix User Name>'@'%' IDENTIFIED BY '<YourTix Password>';
+>     CREATE DATABASE IF NOT EXISTS <YourTix Database> CHARACTER SET utf8;
+>     GRANT ALL ON <YourTix Database>.* TO '<YourTix User Name>'@'%';
+>     FLUSH PRIVILEGES;
+>     
+>     
+>     
+
+
+* Identity the IP address of the server, and then point your browser at that IP address /tickets
+>     #This command will print out the IP address for each interface. You might also look at your router or ask an IT person for assistance
+>     ip a
+>     #Now load your favorite browser, Firefox/Chrome/Edge and point at the server's onw IP address: http://10.32.161.113/tickets/install.php
+
+* Enter the new database username, password and database name into the web interface. Click "Do It".
+
+* Disable the install.php script
+>     chmod -rwx /var/www/html/tickets/install.php
+>     mv /var/www/html/tickets/install.php /var/www/html/tickets/install.php-RanDoMStri13G
+
+
 
 
