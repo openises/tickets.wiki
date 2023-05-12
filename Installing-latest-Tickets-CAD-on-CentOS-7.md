@@ -32,6 +32,7 @@
 * Start the database
 
 >     systemctl start mariadb
+>     systemctl enable mariadb
 
 * Secure your database with a password and remove demo accounts and database
 
@@ -122,6 +123,7 @@
 
 * Start the web server
 >     systemctl start httpd
+>     systemctl enable httpd
 
 * Optional: Install the phpMyAdmin Web GUI for managing the MySQL/MariaDB database server
 >     yum -y install phpMyAdmin
