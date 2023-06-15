@@ -1,0 +1,4 @@
+**Tickets CAD requires PHP version 7.x**, and will not function at this time with PHP version 8.*
+You can download the prerequisite Apache Web Service, MySQL and PHP version at: https://sourceforge.net/projects/xampp/files/XAMPP%20Windows/7.4.33/
+
+If you could, please create documentation for installing under Windows and share via the issues tab, or via the community mailing list so we can update this page. https://groups.google.com/g/open-source-cad or https://github.com/openises/tickets/issues
