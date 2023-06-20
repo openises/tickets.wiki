@@ -22,8 +22,8 @@
 
 * Enable the desired version of PHP to install
 >     yum -y install yum-utils
->     yum-config-manager --enable remi-php81
->     #Or older yum-config-manager --enable remi-php74
+>     #Tickets Currently Requires 7.x // yum-config-manager --enable remi-php81
+>     yum-config-manager --enable remi-php74
 
 * Install needed dependencies
 
