@@ -2,19 +2,32 @@
 
 TicketsCAD 3.44.1+ supports **PHP 7.0 through 8.4+** via a built-in compatibility layer.
 
+## Verified Test Matrix (v3.44.2)
+
+Tested on April 2, 2026 against MariaDB 10.11 using automated Docker test suite:
+
+| PHP Version | Build | HTTP | Tables | Admin | Compat | Passwords | XSS Safe | Fatals | Result |
+|-------------|-------|------|--------|-------|--------|-----------|----------|--------|--------|
+| **8.4.19** | OK | 200 | 110 | OK | OK | 3/3 | Yes | 0 | **PASS** |
+| **8.3.30** | OK | 200 | 110 | OK | OK | 3/3 | Yes | 0 | **PASS** |
+| **8.2.30** | OK | 200 | 110 | OK | OK | 3/3 | Yes | 0 | **PASS** |
+| **8.1.33** | OK | 200 | 110 | OK | OK | 3/3 | Yes | 0 | **PASS** |
+| **8.0.30** | OK | 200 | 110 | OK | OK | 3/3 | Yes | 0 | **PASS** |
+| 7.4 | N/A | — | — | — | — | — | — | — | *Docker build fails (Buster archived)* |
+
+**PHP 7.4** works on existing installations (XAMPP, shared hosting) but cannot be tested via Docker because Debian Buster's apt repositories were archived in 2024. The compat layer polyfills all necessary functions.
+
 ## Supported Versions
 
 | PHP Version | Status | Notes |
 |-------------|--------|-------|
-| 8.4 | Supported | Current release, fully tested |
+| 8.4 | **Recommended** | Current release, fully tested |
 | 8.3 | Supported | Fully tested |
 | 8.2 | Supported | Default in Docker image |
 | 8.1 | Supported | `strftime()` deprecation suppressed |
 | 8.0 | Supported | `each()` and `create_function()` polyfilled |
-| 7.4 | Supported | End of life, but works |
-| 7.3 | Supported | Minimal testing |
-| 7.2 | Supported | Minimal testing |
-| 7.0–7.1 | Best effort | May work, not actively tested |
+| 7.4 | Legacy | End of life, works on existing installs |
+| 7.0–7.3 | Best effort | May work, not actively tested |
 
 ## Compatibility Layer
 
