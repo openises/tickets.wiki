@@ -159,7 +159,10 @@ sudo certbot --nginx -d your-domain.com
 |---------|----------|
 | Container won't start | `docker compose logs web` |
 | Database connection error | `docker compose logs db` — wait for "ready for connections" |
+| Blank pages (Situation, Units, etc.) | Pull latest code — MySQL 8.0 strict mode fix included |
 | Map tiles "Access blocked" | Clear browser cache — tiles now route through server proxy |
 | White screen | `docker exec ticketscad tail -50 /var/log/php_errors.log` |
+| "ONLY_FULL_GROUP_BY" errors | Pull latest — SQL mode set at connection time |
+| "Incorrect DATETIME value" | Pull latest — strict DATETIME mode disabled |
 | Port in use | `WEB_PORT=9090 docker compose up -d` |
 | Reset everything | `docker compose down -v && docker compose up -d` |

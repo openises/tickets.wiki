@@ -92,5 +92,37 @@ fastcgi_read_timeout 300;
 max_execution_time = 300
 ```
 
+### Blank pages on Situation, New, Units, Fac's, Config (MySQL 8.0+)
+**Error:** `Expression #22 of SELECT list is not in GROUP BY clause and contains nonaggregated column ... incompatible with sql_mode=only_full_group_by`
+
+**Cause:** MySQL 8.0+ enables `ONLY_FULL_GROUP_BY` strict mode by default. Legacy queries use `SELECT *` with `GROUP BY`, which strict mode rejects.
+
+**Fix:** Update to the latest code — the fix sets a compatible SQL mode at connection time:
+```bash
+cd /path/to/tickets
+curl -L https://raw.githubusercontent.com/openises/tickets/main/incs/db.inc.php -o incs/db.inc.php
+curl -L https://raw.githubusercontent.com/openises/tickets/main/incs/functions.inc.php -o incs/functions.inc.php
+```
+
+### "Incorrect DATETIME value: ''" (MySQL 8.0+)
+**Cause:** MySQL 8.0 strict mode rejects empty string `''` for DATETIME columns. Legacy code uses `''` instead of `NULL`.
+
+**Fix:** Same as above — the updated connection code disables `STRICT_TRANS_TABLES` for compatibility.
+
+### diagnose.php error: "Unknown column 'key'"
+**Cause:** The settings table uses `name` as the column name in legacy installations. The diagnostic tool was looking for `key`.
+
+**Fix:** Update diagnose.php:
+```bash
+curl -L https://raw.githubusercontent.com/openises/tickets/main/tools/diagnose.php -o tools/diagnose.php
+```
+
+### Missing tables (regions, region_types, road_info)
+After updating files, run the installer in Upgrade mode:
+```
+http://your-server/tickets/install.php
+```
+Select **Upgrade** and click **Do It**. This creates missing tables without affecting existing data.
+
 ### White screen after upgrade
 Check PHP error log. Most likely cause: PHP 8.2+ removed `utf8_encode()`. Update to 3.44.1+ which includes the compatibility polyfill.
