@@ -1,5 +1,7 @@
 # PHP Compatibility
 
+> This page documents PHP compatibility for the **TicketsCAD v3.44 Legacy release**, which is the current stable version available for download.
+
 TicketsCAD 3.44.1+ supports **PHP 7.0 through 8.4+** via a built-in compatibility layer.
 
 ## Verified Test Matrix (v3.44.2)
