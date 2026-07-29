@@ -145,7 +145,7 @@
 * Identity the IP address of the server, and then point your browser at that IP address /tickets
 >     #This command will print out the IP address for each interface. You might also look at your router or ask an IT person for assistance
 >     ip a
->     #Now load your favorite browser, Firefox/Chrome/Edge and point at the server's onw IP address: http://10.32.161.113/tickets/install.php
+>     #Now load your favorite browser, Firefox/Chrome/Edge and point at the server's onw IP address: http://your-server-ip/tickets/install.php
 
 * Enter the new database username, password and database name into the web interface. Click "Do It".
 
